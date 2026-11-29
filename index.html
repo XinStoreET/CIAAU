@@ -23,20 +23,29 @@ input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(
 .lang{display:flex;gap:6px;justify-content:flex-end}.lang button{padding:3px 10px;font-size:.8rem}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat div{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.stat b{font-size:1.6rem;display:block;color:var(--ac)}
 .due{color:var(--no);font-weight:600}
+.gear{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:34px;height:34px;min-width:0;padding:0;border-radius:50%;background:var(--card);color:var(--mu);border:1px solid var(--bd);font-size:.95rem;line-height:1;opacity:.5;z-index:5}.gear:hover{opacity:1}
+img.media{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;flex-direction:column;color:#fff}
+.lbt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
+.lbb{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:1rem}
+.lbs{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
+.lbs img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-select:none}
+.lbn{text-align:center;min-height:1.6em;padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px));font-size:.9rem}
 </style></head><body><div class="w" id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const D={
 title:["School Portal","学校门户","የትምህርት ቤት መግቢያ"],tag:["Homework, attendance, class chat and your own AI helper.","作业、考勤、班级群聊和专属AI助手。","የቤት ሥራ፣ መገኘት፣ የክፍል ውይይትና የራስዎ AI ረዳት።"],
-start:["Start","开始","ጀምር"],who:["Who are you?","你是谁？","እርስዎ ማን ነዎት?"],teacher:["Teacher","老师","መምህር"],student:["Student","学生","ተማሪ"],admin:["Admin","管理员","አስተዳዳሪ"],
+start:["Start","开始","ጀምር"],who:["Who are you?","你是谁？","እርስዎ ማን ነዎት?"],teacher:["Teacher","老师","መምህር"],student:["Student","学生","ተማሪ"],admin:["⚙️","⚙️","⚙️"],
 back:["Back","返回","ተመለስ"],login:["Enter","进入","ግባ"],code:["Access code","访问码","የመግቢያ ኮድ"],fname:["Full name","姓名","ሙሉ ስም"],sid:["ID number","学号","የመታወቂያ ቁጥር"],
-wrong:["Wrong code.","访问码错误。","የተሳሳተ ኮድ።"],need:["Enter your name, Chinese name and ID.","请输入姓名、中文名和学号。","ስም፣ የቻይንኛ ስምና መታወቂያ ያስገቡ።"],gcode:["Group code","群组码","የቡድን ኮድ"],gwrong:["Wrong group code.","群组码错误。","የተሳሳተ የቡድን ኮድ።"],panel:["Admin panel","管理面板","አስተዳዳሪ ፓነል"],tg:["Contact teacher","联系老师","መምህር ያግኙ"],tgT:["Contact a teacher on Telegram","通过Telegram联系老师","መምህሩን በቴሌግራም ያነጋግሩ"],tname:["Teacher name","老师姓名","የመምህር ስም"],thandle:["Telegram username, link or phone number","Telegram用户名、链接或手机号","የቴሌግራም ስም (@username) ወይም ሊንክ"],topen:["Open Telegram","打开Telegram","ቴሌግራም ክፈት"],tnone:["No teacher contacts yet.","暂无老师联系方式。","እስካሁን የመምህር አድራሻ የለም።"],cn:["Your Chinese name","你的中文名","የቻይንኛ ስምዎ"],out:["Log out","退出","ውጣ"],
+wrong:["Wrong code.","访问码错误。","የተሳሳተ ኮድ።"],need:["Enter your name, Chinese name and ID.","请输入姓名、中文名和学号。","ስም፣ የቻይንኛ ስምና መታወቂያ ያስገቡ።"],gcode:["Group code","群组码","የቡድን ኮድ"],gwrong:["Wrong group code.","群组码错误。","የተሳሳተ የቡድን ኮድ።"],panel:["Settings","设置","ቅንብሮች"],tg:["Contact teacher","联系老师","መምህር ያግኙ"],tgT:["Contact a teacher on Telegram","通过Telegram联系老师","መምህሩን በቴሌግራም ያነጋግሩ"],tname:["Teacher name","老师姓名","የመምህር ስም"],thandle:["Telegram username, link or phone number","Telegram用户名、链接或手机号","የቴሌግራም ስም (@username) ወይም ሊንክ"],topen:["Open Telegram","打开Telegram","ቴሌግራም ክፈት"],tnone:["No teacher contacts yet.","暂无老师联系方式。","እስካሁን የመምህር አድራሻ የለም።"],cn:["Your Chinese name","你的中文名","የቻይንኛ ስምዎ"],out:["Log out","退出","ውጣ"],
 c0:["Elementary Listening & Speaking 1","初级听说（一）","አንደኛ ደረጃ ማዳመጥና መናገር 1"],c1:["Chinese Phonetics","汉语语音","የቻይንኛ ድምፀ-ድምፅ (ፎነቲክስ)"],c2:["Elementary Comprehensive Chinese","初级综合汉语","የቻይንኛ መሠረታዊ አጠቃላይ ትምህርት"],c3:["A Survey of Chinese Society and Life","中国社会与生活概览","የቻይና ማኅበረሰብና ሕይወት ዳሰሳ"],
 hw:["Homework","家庭作业","የቤት ሥራ"],as:["Assignment","作业任务","ተግባር"],ws:["Worksheet","练习表","የልምምድ ወረቀት"],nt:["Notice","通知","ማሳሰቢያ"],all:["All","全部","ሁሉም"],
 work:["Homework & Files","作业与资料","የቤት ሥራና ፋይሎች"],newp:["Post new work","发布新内容","አዲስ ይለጥፉ"],course:["Course","课程","ኮርስ"],type:["Type","类型","ዓይነት"],ttl:["Title","标题","ርዕስ"],det:["Details","详情","ዝርዝር"],due:["Due date","截止日期","የማስረከቢያ ቀን"],
 link:["File or worksheet link","文件或练习链接","የፋይል/ወረቀት ሊንክ"],pic:["Picture","图片","ምስል"],vid:["Video","视频","ቪዲዮ"],post:["Post","发布","ለጥፍ"],del:["Delete","删除","ሰርዝ"],none:["Nothing yet.","暂无内容。","እስካሁን ምንም የለም።"],
 req:["Course and title are required.","请填写课程和标题。","ኮርስና ርዕስ ያስፈልጋሉ።"],pin:["Pin","置顶","ሰካ"],pinned:["📌 Pinned","📌 已置顶","📌 ተሰክቷል"],file:["Open file","打开文件","ፋይል ክፈት"],
-up:["Uploading…","上传中…","በመጫን ላይ…"],upd:["✔ uploaded","✔ 已上传","✔ ተጭኗል"],upx:["Upload is not available here.","此处无法上传。","እዚህ መጫን አይቻልም።"],
+up:["Uploading…","上传中…","በመጫን ላይ…"],upd:["✔ uploaded","✔ 已上传","✔ ተጭኗል"],copy:["Copy","复制","ቅዳ"],copied:["Copied ✓","已复制 ✓","ተቀድቷል ✓"],cpx:["Copy is not supported here — saved instead.","此设备不支持复制，已改为保存。","እዚህ መቅዳት አይቻልም — በምትኩ ተቀምጧል።"],vidx:["Videos can't be uploaded. Paste a video link (YouTube/Drive) in the link field.","无法上传视频，请在链接栏粘贴视频链接（YouTube/网盘）。","ቪዲዮ መጫን አይቻልም። ሊንኩን (YouTube/Drive) በሊንክ ቦታ ይለጥፉ።"],upx:["Upload is not available here.","此处无法上传。","እዚህ መጫን አይቻልም።"],
 att:["Attendance","考勤","መገኘት"],todayc:["Enter today’s code from your teacher","输入老师给的今日签到码","መምህሩ የሰጠዎትን የዛሬ ኮድ ያስገቡ"],submit:["Submit","提交","ላክ"],okatt:["✔ Your attendance is recorded.","✔ 已记录你的出勤。","✔ መገኘትዎ ተመዝግቧል።"],
 badc:["That code is not correct for today.","今日签到码不正确。","ይህ ኮድ ለዛሬ ትክክል አይደለም።"],hist:["My history","我的记录","የእኔ ታሪክ"],rate:["Attendance rate","出勤率","የመገኘት መጠን"],pres:["Present","已到","የተገኙ"],abs:["Absent","缺席","ያልተገኙ"],
 gen:["Generate attendance code","生成签到码","የመገኘት ኮድ አውጣ"],tell:["Tell students this code. It only works for this date.","把此码告诉学生，仅当天有效。","ይህንን ኮድ ለተማሪዎች ይንገሩ። ለዚህ ቀን ብቻ ይሰራል።"],pick:["Pick a day to take attendance.","请选择日期点名。","መገኘት ለመውሰድ ቀን ይምረጡ።"],
@@ -71,17 +80,25 @@ const genCode=()=>{const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}},lsPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const done=()=>lsGet("sp_done_"+me.sid,[]);
 /* storage: shared database when available, else this device only */
-const SB_URL="PASTE_YOUR_SUPABASE_URL_HERE",SB_KEY="sb_publishable_gkkSSlSG-YuB4Ilav6n57A_g7s8ziG4",AI_URL="";
-let sb=null;const loaders={};
+const FB={apiKey:"AIzaSyBFYWZoSlgBHOduSYKrNpeXNLW0Ett3JKs",authDomain:"ciaau-4eec3.firebaseapp.com",projectId:"ciaau-4eec3",storageBucket:"ciaau-4eec3.firebasestorage.app",messagingSenderId:"183895396660",appId:"1:183895396660:web:4cbcc85fa9436f1b151561"},AI_URL="";
+const GEMINI_KEY="PASTE_YOUR_GEMINI_API_KEY_HERE",GEMINI_MODELS=["gemini-3.8-flash","gemini-3.5-flash-lite"];
+async function gem(model,contents,search){
+ const body={contents,systemInstruction:{parts:[{text:sys()}]}};if(search)body.tools=[{google_search:{}}];
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},body:JSON.stringify(body)});
+ const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+ const tx=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(z=>z.text||"").join("").trim();if(!tx)throw new Error("empty answer");return tx}
+let fdb=null;
+const dk=id=>String(id).replace(/\//g,"_");
 function sub(c){
- if(sb){loaders[c]=async()=>{const{data,error}=await sb.from("kv").select("id,data").eq("col",c);if(error){msg=error.message;return render()}S[c]=data.map(r=>({id:r.id,...r.data}));render()};loaders[c]();
-  sb.channel("kv-"+c).on("postgres_changes",{event:"*",schema:"public",table:"kv",filter:"col=eq."+c},()=>loaders[c]()).subscribe();return}
+ if(fdb){fdb.collection("sp_"+c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>{const x=d.data();return{...x,id:x.__id||d.id}});render()},er=>{msg=er.message;render()});return}
  subs[c]=()=>{S[c]=Object.entries(lsGet("sp_"+c,{})).map(([id,v])=>({id,...v}));render()};subs[c]()}
-async function put(c,id,d){if(sb){const{error}=await sb.from("kv").upsert({col:c,id,data:d});if(error)msg=error.message;else{S[c]=[...S[c].filter(x=>x.id!==id),{id,...d}]}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]()}}
-async function del(c,id){if(sb){const{error}=await sb.from("kv").delete().eq("col",c).eq("id",id);if(error)msg=error.message;else S[c]=S[c].filter(x=>x.id!==id)}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]()}}
-(()=>{try{if(SB_URL.startsWith("http")&&window.supabase){sb=supabase.createClient(SB_URL,SB_KEY);db=sb}}catch(e){}
- if(AI_URL)SM=async i=>{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({input:i})});return await r.json()};
- COL.forEach(sub);{const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}render();if(sb)setInterval(()=>COL.forEach(c=>loaders[c]&&loaders[c]()),15000)})();
+async function put(c,id,d){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id})}catch(e){msg=e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]()}}
+async function del(c,id){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).delete()}catch(e){msg=e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]()}}
+(()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}}catch(e){}
+ if(GEMINI_KEY&&!GEMINI_KEY.startsWith("PASTE"))SM=async i=>{const m=typeof i==="string"?[{role:"user",content:i}]:i,contents=m.map(z=>({role:z.role==="assistant"?"model":"user",parts:[{text:z.content}]}));let err;
+  for(const md of GEMINI_MODELS)for(const sr of[true,false]){try{return{text:await gem(md,contents,sr)}}catch(e){err=e}}
+  window.aiErr=String(err&&err.message||err).slice(0,140);throw err};
+ COL.forEach(sub);{const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}render()})();
 
 function render(){
  const a=$("#app"),keep={},ae=document.activeElement&&document.activeElement.id;
@@ -90,7 +107,7 @@ function render(){
  const lang=`<div class="lang">${["EN","中文","አማ"].map((n,i)=>`<button class="${i===LI?"":"g"} s" data-a="lang" data-i="${i}">${n}</button>`).join("")}</div>`;
  let h;
  if(!me&&!gate)h=`<div class="card big"><h1>${t("title")}</h1><p class="mu">${t("tag")}</p><button data-a="pick">${t("start")}</button></div>`;
- else if(!me&&gate==="pick")h=`<div class="card big"><h2>${t("who")}</h2><button data-a="role" data-r="teacher">${t("teacher")}</button><button data-a="role" data-r="student">${t("student")}</button><p><button class="g s" data-a="role" data-r="admin">${t("admin")}</button></p><button class="g" data-a="home">${t("back")}</button></div>`;
+ else if(!me&&gate==="pick")h=`<div class="card big"><h2>${t("who")}</h2><button data-a="role" data-r="teacher">${t("teacher")}</button><button data-a="role" data-r="student">${t("student")}</button><button class="g" data-a="home">${t("back")}</button></div>`;
  else if(!me)h=`<div class="card"><h2>${t(gate)}</h2>${gate==="student"?`<label>${t("fname")}</label><input id="nm"><label>${t("sid")}</label><input id="sid"><label>${t("cn")}</label><input id="cn" placeholder="例如：李明"><label>${t("sec")}</label><select id="se"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select>`:""}<label>${t("code")}</label><input id="cd" type="password"><div class="err">${esc(msg)}</div><div class="row"><button data-a="login">${t("login")}</button><button class="g" data-a="pick">${t("back")}</button></div></div>`;
  else{
   const R=me.role,tabs=R==="teacher"?["work","att","dict","ai"]:R==="student"?["home","work","att","grp","tg","dict","ai"]:["ov","panel","work","att","grp","tg","dict","ai"];
@@ -98,7 +115,7 @@ function render(){
   h=`<div class="row"><div><h2>${R==="student"?esc(me.cn||me.name):t(R)}</h2>${R==="student"?`<span class="mu">${esc(me.name)} · ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db?"":`<div class="mu">${t("demo")}</div>`}
   <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="err">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT,tg:tgT,panel:panelT})[tab]()}`;msg="";
  }
- a.innerHTML=lang+h;
+ a.innerHTML=lang+h+((!me&&(gate===null||gate==="pick"))?`<button class="gear" data-a="role" data-r="admin" aria-label="⚙️">⚙️</button>`:"");
  for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}
  if(ae){const e=document.getElementById(ae);if(e&&e.focus)e.focus()}
  const c2=$(".chat:not(.aiL)");if(c2&&stick)c2.scrollTop=c2.scrollHeight;const c3=$(".aiL");if(c3)c3.scrollTop=c3.scrollHeight;
@@ -111,7 +128,7 @@ function work(){
  return (T?`<div class="card"><h3>${t("newp")}</h3><div class="row"><div><label>${t("course")}</label>${courseSel("co")}</div><div><label>${t("sec")}</label><select id="sc"><option value="0">${t("sboth")}</option><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select></div><div><label>${t("type")}</label><select id="ca">${CATS.map(c=>`<option value="${c}">${t(c)}</option>`).join("")}</select></div></div>
  <label>${t("ttl")}</label><input id="ti"><label>${t("det")}</label><textarea id="de" rows="3"></textarea>
  <div class="row"><div><label>${t("due")}</label><input id="du" type="date"></div><div><label>${t("link")}</label><input id="ln" placeholder="https://…"></div></div>
- <div class="row"><div><label>${t("pic")} ${P.img?t("upd"):""}</label><input type="file" accept="image/*" data-f="img"></div><div><label>${t("vid")} ${P.vid?t("upd"):""}</label><input type="file" accept="video/*" data-f="vid"></div></div>
+ <div class="row"><div><label>${t("pic")} ${P.img?t("upd"):""}</label><input type="file" accept="image/*" data-f="img"></div></div>
  <button data-a="post">${t("post")}</button></div>`:"")+
  `<div class="row"><select id="fcs" data-a="fc"><option value="all">${t("all")}</option>${[0,1,2,3].map(i=>`<option value="${i}" ${i==fc?"selected":""}>${t("c"+i)}</option>`).join("")}</select>${me.role==="student"?"":`<select id="fss" data-a="fs"><option value="all">${t("sec")}: ${t("all")}</option><option value="1" ${fs==="1"?"selected":""}>${t("s1")}</option><option value="2" ${fs==="2"?"selected":""}>${t("s2")}</option></select>`}<input id="qs" placeholder="${t("srch")}"></div>
  <div class="tabs">${["all",...CATS].map(c=>`<button class="${c===filt?"on":""}" data-a="filt" data-c="${c}">${t(c)}</button>`).join("")}</div>
@@ -167,8 +184,9 @@ function tgT(){const adm=me.role==="admin",tl=[...S.teachers].sort((a,b)=>a.name
 function panelT(){
  return `<div class="card"><h3>${t("panel")} · ${t("mem")} (${S.group.length})</h3><div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gc" placeholder="${t("cn")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>
  ${[...S.group].sort((a,b)=>(a.cn||a.name).localeCompare(b.cn||b.name)).map(g=>`<div class="item"><span>${esc(g.cn||g.name)} <span class="mu">${g.cn?"· "+esc(g.name)+" ":""}· ${esc(g.id)}${g.sec?" · "+t("s"+g.sec):""}</span></span><button class="d s" data-a="delg" data-i="${esc(g.id)}">${t("rem")}</button></div>`).join("")||`<span class="mu">${t("nob")}</span>`}</div>`+tgT()}
-async function up(f){if(!sb){msg=t("upx");return null}const p=Date.now()+"-"+uid()+"-"+f.name.replace(/[^\w.\-]/g,"_");const{error}=await sb.storage.from("uploads").upload(p,f);if(error){msg=error.message;return null}return sb.storage.from("uploads").getPublicUrl(p).data.publicUrl}
-const sys=()=>"You are a friendly study helper for students of a Chinese-language school in Ethiopia. Courses: Elementary Listening & Speaking 1, Chinese Phonetics, Elementary Comprehensive Chinese, A Survey of Chinese Society and Life. Explain simply, give pinyin with Chinese characters, and reply in "+["English","Chinese","Amharic"][LI]+" unless asked otherwise. Keep answers short.";
+function shrink(f,max=900,q=.65){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);res(c.toDataURL("image/jpeg",q))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+async function up(f){if(!fdb){msg=t("upx");return null}if(!f.type.startsWith("image/")){msg=t("vidx");return null}const u=await shrink(f);if(!u||u.length>900000){msg=t("upx");return null}return u}
+const sys=()=>"You are a smart, friendly AI assistant for students of a Chinese-language school in Ethiopia. Answer any question, and use up-to-date information from the web when it helps. When Chinese is involved, give characters with pinyin. Reply in "+["English","Chinese","Amharic"][LI]+" unless asked otherwise. Keep answers clear and reasonably short.";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&(e.target.id==="cm"||e.target.id==="aiq")){e.preventDefault();document.querySelector(`[data-a=${e.target.id==="cm"?"sendm":"ask"}]`).click()}});
 const onType=e=>{if(e.isComposing)return;if(e.target.id==="qs"){q=e.target.value;render()}if(e.target.id==="dq")$("#dres").innerHTML=dres(e.target.value)};
 document.addEventListener("input",onType);document.addEventListener("compositionend",onType);
@@ -178,13 +196,37 @@ document.addEventListener("change",async e=>{const x=e.target,f=x.dataset.f;
  if(x.dataset.a==="dn"){const d=done(),i=x.dataset.i;lsPut("sp_done_"+me.sid,d.includes(i)?d.filter(z=>z!==i):[...d,i]);return render()}
  if(!f||!x.files[0])return;const u=await up(x.files[0]);
  if(f==="cimg"&&u)await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,img:u,text:"",ts:Date.now(),time:clock()});else if(u)P[f]=u;render()});
+
+/* picture viewer: zoom, copy, save */
+function closeLb(){const o=document.getElementById("lb");if(o)o.remove()}
+async function copyImg(src){const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=src});const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);const b=await new Promise(r=>c.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":b})])}
+function saveImg(src){const a=document.createElement("a");a.href=src;a.download="picture.jpg";document.body.appendChild(a);a.click();a.remove()}
+function openLb(src){
+ closeLb();const o=document.createElement("div");o.id="lb";
+ o.innerHTML=`<div class="lbt"><button class="lbb" id="lbp">＋</button><button class="lbb" id="lbm">－</button><button class="lbb" id="lbc">📋 ${t("copy")}</button><button class="lbb" id="lbd">⬇</button><button class="lbb" id="lbx">✕</button></div><div class="lbs"><img id="lbi" draggable="false" alt=""></div><div class="lbn" id="lbn"></div>`;
+ document.body.appendChild(o);
+ const im=o.querySelector("#lbi"),st=o.querySelector(".lbs"),nt=o.querySelector("#lbn");im.src=src;
+ let sc=1,px=0,py=0,d0=0,s0=1;const pts=new Map(),ap=()=>{im.style.transform=`translate(${px}px,${py}px) scale(${sc})`},
+ setS=v=>{sc=Math.min(8,Math.max(1,v));if(sc===1){px=py=0}ap()};
+ o.querySelector("#lbp").onclick=()=>setS(sc*1.5);o.querySelector("#lbm").onclick=()=>setS(sc/1.5);o.querySelector("#lbx").onclick=closeLb;
+ o.querySelector("#lbd").onclick=()=>saveImg(src);
+ o.querySelector("#lbc").onclick=async()=>{try{await copyImg(src);nt.textContent=t("copied")}catch(_){saveImg(src);nt.textContent=t("cpx")}};
+ st.addEventListener("wheel",e=>{e.preventDefault();setS(sc*(e.deltaY<0?1.2:1/1.2))},{passive:false});
+ st.addEventListener("dblclick",()=>setS(sc>1?1:2.5));
+ st.addEventListener("pointerdown",e=>{try{st.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])||1;s0=sc}});
+ st.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===2){pts.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...pts.values()];setS(s0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0)}
+  else{if(sc>1){px+=e.clientX-p[0];py+=e.clientY-p[1];ap()}pts.set(e.pointerId,[e.clientX,e.clientY])}});
+ const up_=e=>pts.delete(e.pointerId);st.addEventListener("pointerup",up_);st.addEventListener("pointercancel",up_)}
+document.addEventListener("click",e=>{const i=e.target.closest&&e.target.closest("img.media");if(i)openLb(i.src)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT"||b.tagName==="INPUT")return;e.preventDefault();const a=b.dataset.a,v=id=>($("#"+id)||{}).value?.trim()||"";
  if(a==="lang"){LI=+b.dataset.i;try{localStorage.setItem("sp_l",LI)}catch(_){}}
  else if(a==="pick"){gate="pick";msg=""}else if(a==="home")gate=null;else if(a==="role"){gate=b.dataset.r;msg=""}
  else if(a==="login"){if(v("cd")!==CODES[gate]){msg=t("wrong");return render()}
   if(gate==="student"){if(!v("nm")||!v("sid")||!v("cn")){msg=t("need");return render()}me={role:"student",name:v("nm"),cn:v("cn"),sid:v("sid"),sec:v("se")||"1"};seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}
-  else me={role:gate,name:gate==="admin"?"Admin":"Teacher",sid:gate};lsPut("sp_me",me);gate=null;tab="";msg="";aiH=[];dA=""}
+  else me={role:gate,name:gate==="admin"?"⚙️":"Teacher",sid:gate};lsPut("sp_me",me);gate=null;tab="";msg="";aiH=[];dA=""}
  else if(a==="out"){try{localStorage.removeItem("sp_me")}catch(_){}me=null;gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
  else if(a==="post"){if(!v("ti")){msg=t("req");return render()}await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img||"",vid:P.vid||"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""})}
  else if(a==="delw")await del("work",b.dataset.i);
@@ -204,10 +246,10 @@ document.addEventListener("click",async e=>{
  else if(a==="emt")emo=!emo;else if(a==="em"){const c=$("#cm");c.value+=b.dataset.e;c.focus();return}
  else if(a==="sendm"){const x=v("cm");if(!x)return;$("#cm").value="";await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,text:x,ts:Date.now(),time:clock()})}
  else if(a==="dai"){const x=v("dq");if(!x)return;if(!SM){msg=t("aib");return render()}dA="…";render();
-  try{dA=(await SM('Translate the word or phrase "'+x+'" between English, Chinese (with pinyin) and Amharic, each on its own line, then one short Chinese example sentence with pinyin and English meaning. Plain text only.')).text}catch(_){dA="";msg=t("aib")}}
+  try{dA=(await SM('Translate the word or phrase "'+x+'" between English, Chinese (with pinyin) and Amharic, each on its own line, then one short Chinese example sentence with pinyin and English meaning. Plain text only.')).text}catch(_){dA="";msg=t("aib")+(window.aiErr?" ("+window.aiErr+")":"")}}
  else if(a==="aic")aiH=[];
  else if(a==="ask"){const x=v("aiq");if(!x||aiBusy)return;if(!SM){msg=t("aib");return render()}$("#aiq").value="";aiH.push({role:"user",content:x});aiBusy=true;render();
-  try{const m=aiH.map((z,i)=>i?z:{role:"user",content:sys()+"\n\n"+z.content});aiH.push({role:"assistant",content:(await SM(m)).text})}catch(_){aiH.pop();msg=t("aib")}aiBusy=false}
+  try{const m=aiH.map((z,i)=>i?z:{role:"user",content:sys()+"\n\n"+z.content});aiH.push({role:"assistant",content:(await SM(m)).text})}catch(_){aiH.pop();msg=t("aib")+(window.aiErr?" ("+window.aiErr+")":"")}aiBusy=false}
  render();
 });
 
