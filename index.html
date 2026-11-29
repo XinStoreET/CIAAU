@@ -29,7 +29,7 @@ img.media{cursor:zoom-in}
 .lbt{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px}
 .lbb{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:1rem}
 .lbs{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
-.lbs img{max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-select:none}
+.lbs img{width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-select:none}
 .lbn{text-align:center;min-height:1.6em;padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px));font-size:.9rem}
 </style></head><body><div class="w" id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -89,16 +89,24 @@ async function gem(model,contents,search){
  const tx=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(z=>z.text||"").join("").trim();if(!tx)throw new Error("empty answer");return tx}
 let fdb=null;
 const dk=id=>String(id).replace(/\//g,"_");
+const unsubs=[],CUT=()=>{const d=new Date();d.setDate(d.getDate()-120);return iso(d)};
+function stopSubs(){unsubs.forEach(f=>{try{f()}catch(_){}});unsubs.length=0;COL.forEach(c=>S[c]=[])}
+function startSubs(){stopSubs();COL.forEach(sub)}
 function sub(c){
- if(fdb){fdb.collection("sp_"+c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>{const x=d.data();return{...x,id:x.__id||d.id}});render()},er=>{msg=er.message;render()});return}
+ if(fdb){let q=fdb.collection("sp_"+c);
+  if(c==="work")q=q.orderBy("at","desc").limit(60);
+  else if(c==="chat")q=q.orderBy("ts","desc").limit(50);
+  else if(c==="codes")q=q.where(firebase.firestore.FieldPath.documentId(),">=",CUT());
+  else if(c==="present")q=(me&&me.role==="student")?q.where("sid","==",me.sid):q.where("date",">=",CUT());
+  unsubs.push(q.onSnapshot(sn=>{let r=sn.docs.map(d=>{const x=d.data();return{...x,id:x.__id||d.id}});if(c==="present")r=r.filter(p=>p.date>=CUT());S[c]=r;render()},er=>{window.fbErr=(er.code==="permission-denied"?"Firestore blocked access: open Firestore > Rules and allow read/write. ":"")+er.message;render()}));return}
  subs[c]=()=>{S[c]=Object.entries(lsGet("sp_"+c,{})).map(([id,v])=>({id,...v}));render()};subs[c]()}
-async function put(c,id,d){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id})}catch(e){msg=e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]()}}
-async function del(c,id){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).delete()}catch(e){msg=e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]()}}
-(()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}}catch(e){}
+async function put(c,id,d){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id})}catch(e){window.fbErr="Could not save: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
+async function del(c,id){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).delete()}catch(e){window.fbErr="Could not delete: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
+(()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}else window.fbErr="Firebase did not load: check internet, or the page is hosted where it is blocked"}catch(e){window.fbErr="Firebase error: "+e.message}
  if(GEMINI_KEY&&!GEMINI_KEY.startsWith("PASTE"))SM=async i=>{const m=typeof i==="string"?[{role:"user",content:i}]:i,contents=m.map(z=>({role:z.role==="assistant"?"model":"user",parts:[{text:z.content}]}));let err;
   for(const md of GEMINI_MODELS)for(const sr of[true,false]){try{return{text:await gem(md,contents,sr)}}catch(e){err=e}}
   window.aiErr=String(err&&err.message||err).slice(0,140);throw err};
- COL.forEach(sub);{const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}render()})();
+ {const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}if(me)startSubs();render()})();
 
 function render(){
  const a=$("#app"),keep={},ae=document.activeElement&&document.activeElement.id;
@@ -112,7 +120,7 @@ function render(){
  else{
   const R=me.role,tabs=R==="teacher"?["work","att","dict","ai"]:R==="student"?["home","work","att","grp","tg","dict","ai"]:["ov","panel","work","att","grp","tg","dict","ai"];
   if(!tabs.includes(tab))tab=tabs[0];
-  h=`<div class="row"><div><h2>${R==="student"?esc(me.cn||me.name):t(R)}</h2>${R==="student"?`<span class="mu">${esc(me.name)} · ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db?"":`<div class="mu">${t("demo")}</div>`}
+  h=`<div class="row"><div><h2>${R==="student"?esc(me.cn||me.name):t(R)}</h2>${R==="student"?`<span class="mu">${esc(me.name)} · ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db&&!window.fbErr?`<div class="mu">🟢 Online</div>`:`<div class="err">${window.fbErr?"🔴 "+esc(window.fbErr):esc(t("demo"))}</div>`}
   <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="err">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT,tg:tgT,panel:panelT})[tab]()}`;msg="";
  }
  a.innerHTML=lang+h+((!me&&(gate===null||gate==="pick"))?`<button class="gear" data-a="role" data-r="admin" aria-label="⚙️">⚙️</button>`:"");
@@ -134,7 +142,7 @@ function work(){
  <div class="tabs">${["all",...CATS].map(c=>`<button class="${c===filt?"on":""}" data-a="filt" data-c="${c}">${t(c)}</button>`).join("")}</div>
  <div class="card">${list.length?list.map(w=>`<div class="item"><div style="min-width:0">${w.pin?`<div class="mu">${t("pinned")}</div>`:""}<span class="tag">${t(w.cat)}</span><span class="tag">${t("c"+w.course)}</span>${w.course!=3&&w.sec&&w.sec!=="0"?`<span class="tag">${t("s"+w.sec)}</span>`:""}<b>${esc(w.title)}</b><div>${esc(w.de)}</div>
  <div class="mu">${w.du?(St&&w.du<now?`<span class="due">${t("over")}</span> `:St&&w.du<=soon?`<span class="due">${t("soon")}</span> `:"")+t("due")+": "+esc(w.du)+" · ":""}${/^https?:\/\//.test(w.ln||"")?`<a href="${esc(w.ln)}" target="_blank" rel="noopener">${t("file")}</a>`:""}</div>
- ${w.img?`<img class="media" src="${esc(w.img)}" alt="">`:""}${w.vid?`<video class="media" src="${esc(w.vid)}" controls></video>`:""}
+ ${w.img?`<img class="media" src="${esc(w.img)}" data-pic="${esc(w.imgId||"")}" alt="">`:""}${w.vid?`<video class="media" src="${esc(w.vid)}" controls></video>`:""}
  ${St?`<label class="mu"><input type="checkbox" style="width:auto;margin:6px 6px 0 0" data-a="dn" data-i="${w.id}" ${dn.includes(w.id)?"checked":""}>${t("done")}</label>`:""}</div>
  ${St?"":`<div><button class="g s" data-a="pinw" data-i="${w.id}">${t("pin")}</button> <button class="d s" data-a="delw" data-i="${w.id}">${t("del")}</button></div>`}</div>`).join(""):`<span class="mu">${t("none")}</span>`}</div>`;
 }
@@ -154,7 +162,7 @@ function att(){
 function grp(){
  const adm=me.role==="admin",jn=S.group.some(g=>g.id===me.sid),ms=[...S.chat].sort((a,b)=>a.ts-b.ts);
  return `<div class="card"><h3>${t("grp")} · ${S.group.length} ${t("mem")}</h3>${!adm&&!jn?`<label>${t("gcode")}</label><input id="gk" type="password"><button data-a="join">${t("join")}</button>`:`
- <div class="chat">${ms.map(m=>`<div class="b ${m.sid===me.sid?"me":""}"><b>${esc(m.name)}</b>${m.text?`<div>${esc(m.text)}</div>`:""}${m.img?`<img class="media" src="${esc(m.img)}" alt="">`:""}<small>${esc(m.time)}${adm?` · <a href="#" data-a="delm" data-i="${m.id}">${t("del")}</a>`:""}</small></div>`).join("")}</div>
+ <div class="chat">${ms.map(m=>`<div class="b ${m.sid===me.sid?"me":""}"><b>${esc(m.name)}</b>${m.text?`<div>${esc(m.text)}</div>`:""}${m.img?`<img class="media" src="${esc(m.img)}" data-pic="${esc(m.imgId||"")}" alt="">`:""}<small>${esc(m.time)}${adm?` · <a href="#" data-a="delm" data-i="${m.id}">${t("del")}</a>`:""}</small></div>`).join("")}</div>
  ${emo?`<div class="emo">${EMO.map(e=>`<span data-a="em" data-e="${e}">${e}</span>`).join("")}</div>`:""}
  <div class="row"><button class="g" data-a="emt">😊</button><label style="flex:0;border:1px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer">🖼<input type="file" accept="image/*" data-f="cimg" hidden></label><textarea id="cm" rows="1" placeholder="${t("msg")}" style="margin:0"></textarea><button data-a="sendm">${t("send")}</button></div>`}</div>
  <div class="card"><h3>${t("mem")}</h3>${adm?`<div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gc" placeholder="${t("cn")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>`:""}
@@ -184,8 +192,12 @@ function tgT(){const adm=me.role==="admin",tl=[...S.teachers].sort((a,b)=>a.name
 function panelT(){
  return `<div class="card"><h3>${t("panel")} · ${t("mem")} (${S.group.length})</h3><div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gc" placeholder="${t("cn")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>
  ${[...S.group].sort((a,b)=>(a.cn||a.name).localeCompare(b.cn||b.name)).map(g=>`<div class="item"><span>${esc(g.cn||g.name)} <span class="mu">${g.cn?"· "+esc(g.name)+" ":""}· ${esc(g.id)}${g.sec?" · "+t("s"+g.sec):""}</span></span><button class="d s" data-a="delg" data-i="${esc(g.id)}">${t("rem")}</button></div>`).join("")||`<span class="mu">${t("nob")}</span>`}</div>`+tgT()}
-function shrink(f,max=900,q=.65){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);res(c.toDataURL("image/jpeg",q))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
-async function up(f){if(!fdb){msg=t("upx");return null}if(!f.type.startsWith("image/")){msg=t("vidx");return null}const u=await shrink(f);if(!u||u.length>900000){msg=t("upx");return null}return u}
+function shrink(f,max,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(i,0,0,w,h);res(c.toDataURL("image/jpeg",q))};i.onerror=()=>res(null);i.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)})}
+async function up(f){if(!fdb){msg=t("upx");return null}if(!f.type.startsWith("image/")){msg=t("vidx");return null}
+ let full=null;for(const[m,q]of[[1000,.7],[800,.6],[640,.5]]){full=await shrink(f,m,q);if(full&&full.length<=900000)break;full=null}
+ const th=await shrink(f,360,.6);if(!full||!th){msg=t("upx");return null}return{f:full,t:th,id:uid()+uid()}}
+const picCache={};
+async function getPic(id){if(picCache[id])return picCache[id];let d=null;if(fdb){const sn=await fdb.collection("sp_pics").doc(id).get();d=sn.exists?sn.data().d:null}else d=(lsGet("sp_pics",{})[id]||{}).d||null;if(d)picCache[id]=d;return d}
 const sys=()=>"You are a smart, friendly AI assistant for students of a Chinese-language school in Ethiopia. Answer any question, and use up-to-date information from the web when it helps. When Chinese is involved, give characters with pinyin. Reply in "+["English","Chinese","Amharic"][LI]+" unless asked otherwise. Keep answers clear and reasonably short.";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&(e.target.id==="cm"||e.target.id==="aiq")){e.preventDefault();document.querySelector(`[data-a=${e.target.id==="cm"?"sendm":"ask"}]`).click()}});
 const onType=e=>{if(e.isComposing)return;if(e.target.id==="qs"){q=e.target.value;render()}if(e.target.id==="dq")$("#dres").innerHTML=dres(e.target.value)};
@@ -195,22 +207,22 @@ document.addEventListener("change",async e=>{const x=e.target,f=x.dataset.f;
  if(x.dataset.a==="fs"){fs=x.value;return render()}
  if(x.dataset.a==="dn"){const d=done(),i=x.dataset.i;lsPut("sp_done_"+me.sid,d.includes(i)?d.filter(z=>z!==i):[...d,i]);return render()}
  if(!f||!x.files[0])return;const u=await up(x.files[0]);
- if(f==="cimg"&&u)await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,img:u,text:"",ts:Date.now(),time:clock()});else if(u)P[f]=u;render()});
+ if(f==="cimg"&&u){await put("pics",u.id,{d:u.f});await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,img:u.t,imgId:u.id,text:"",ts:Date.now(),time:clock()})}else if(u)P[f]=u;render()});
 
 /* picture viewer: zoom, copy, save */
 function closeLb(){const o=document.getElementById("lb");if(o)o.remove()}
 async function copyImg(src){const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=src});const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);const b=await new Promise(r=>c.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":b})])}
 function saveImg(src){const a=document.createElement("a");a.href=src;a.download="picture.jpg";document.body.appendChild(a);a.click();a.remove()}
-function openLb(src){
+function openLb(src,pid){
  closeLb();const o=document.createElement("div");o.id="lb";
  o.innerHTML=`<div class="lbt"><button class="lbb" id="lbp">＋</button><button class="lbb" id="lbm">－</button><button class="lbb" id="lbc">📋 ${t("copy")}</button><button class="lbb" id="lbd">⬇</button><button class="lbb" id="lbx">✕</button></div><div class="lbs"><img id="lbi" draggable="false" alt=""></div><div class="lbn" id="lbn"></div>`;
  document.body.appendChild(o);
- const im=o.querySelector("#lbi"),st=o.querySelector(".lbs"),nt=o.querySelector("#lbn");im.src=src;
+ const im=o.querySelector("#lbi"),st=o.querySelector(".lbs"),nt=o.querySelector("#lbn");let cur=src;im.src=src;if(pid){nt.textContent="…";getPic(pid).then(d=>{if(d){cur=d;im.src=d}nt.textContent=""}).catch(()=>{nt.textContent=""})}
  let sc=1,px=0,py=0,d0=0,s0=1;const pts=new Map(),ap=()=>{im.style.transform=`translate(${px}px,${py}px) scale(${sc})`},
  setS=v=>{sc=Math.min(8,Math.max(1,v));if(sc===1){px=py=0}ap()};
  o.querySelector("#lbp").onclick=()=>setS(sc*1.5);o.querySelector("#lbm").onclick=()=>setS(sc/1.5);o.querySelector("#lbx").onclick=closeLb;
- o.querySelector("#lbd").onclick=()=>saveImg(src);
- o.querySelector("#lbc").onclick=async()=>{try{await copyImg(src);nt.textContent=t("copied")}catch(_){saveImg(src);nt.textContent=t("cpx")}};
+ o.querySelector("#lbd").onclick=()=>saveImg(cur);
+ o.querySelector("#lbc").onclick=async()=>{try{await copyImg(cur);nt.textContent=t("copied")}catch(_){saveImg(cur);nt.textContent=t("cpx")}};
  st.addEventListener("wheel",e=>{e.preventDefault();setS(sc*(e.deltaY<0?1.2:1/1.2))},{passive:false});
  st.addEventListener("dblclick",()=>setS(sc>1?1:2.5));
  st.addEventListener("pointerdown",e=>{try{st.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])||1;s0=sc}});
@@ -218,7 +230,7 @@ function openLb(src){
   if(pts.size===2){pts.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...pts.values()];setS(s0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0)}
   else{if(sc>1){px+=e.clientX-p[0];py+=e.clientY-p[1];ap()}pts.set(e.pointerId,[e.clientX,e.clientY])}});
  const up_=e=>pts.delete(e.pointerId);st.addEventListener("pointerup",up_);st.addEventListener("pointercancel",up_)}
-document.addEventListener("click",e=>{const i=e.target.closest&&e.target.closest("img.media");if(i)openLb(i.src)});
+document.addEventListener("click",e=>{const i=e.target.closest&&e.target.closest("img.media");if(i)openLb(i.src,i.dataset.pic)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT"||b.tagName==="INPUT")return;e.preventDefault();const a=b.dataset.a,v=id=>($("#"+id)||{}).value?.trim()||"";
@@ -226,10 +238,10 @@ document.addEventListener("click",async e=>{
  else if(a==="pick"){gate="pick";msg=""}else if(a==="home")gate=null;else if(a==="role"){gate=b.dataset.r;msg=""}
  else if(a==="login"){if(v("cd")!==CODES[gate]){msg=t("wrong");return render()}
   if(gate==="student"){if(!v("nm")||!v("sid")||!v("cn")){msg=t("need");return render()}me={role:"student",name:v("nm"),cn:v("cn"),sid:v("sid"),sec:v("se")||"1"};seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}
-  else me={role:gate,name:gate==="admin"?"⚙️":"Teacher",sid:gate};lsPut("sp_me",me);gate=null;tab="";msg="";aiH=[];dA=""}
- else if(a==="out"){try{localStorage.removeItem("sp_me")}catch(_){}me=null;gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
- else if(a==="post"){if(!v("ti")){msg=t("req");return render()}await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img||"",vid:P.vid||"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""})}
- else if(a==="delw")await del("work",b.dataset.i);
+  else me={role:gate,name:gate==="admin"?"⚙️":"Teacher",sid:gate};lsPut("sp_me",me);startSubs();gate=null;tab="";msg="";aiH=[];dA=""}
+ else if(a==="out"){try{localStorage.removeItem("sp_me")}catch(_){}me=null;stopSubs();gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
+ else if(a==="post"){if(!v("ti")){msg=t("req");return render()}if(P.img)await put("pics",P.img.id,{d:P.img.f});await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img?P.img.t:"",imgId:P.img?P.img.id:"",vid:"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""})}
+ else if(a==="delw"){const w=S.work.find(x=>x.id===b.dataset.i);if(w&&w.imgId)await del("pics",w.imgId);await del("work",b.dataset.i)}
  else if(a==="pinw"){const w=S.work.find(x=>x.id===b.dataset.i),{id,...r}=w;await put("work",id,{...r,pin:!w.pin})}
  else if(a==="mo")cm=new Date(cm.getFullYear(),cm.getMonth()+ +b.dataset.n,1);else if(a==="day")sel=b.dataset.d;
  else if(a==="gen")await put("codes",sel,{code:genCode(),open:true});
@@ -241,8 +253,8 @@ document.addEventListener("click",async e=>{
  else if(a==="addg"){if(!v("gn")||!v("gi")){msg=t("need");return render()}await put("group",v("gi"),{name:v("gn"),cn:v("gc"),sec:v("gs")});["gn","gi","gc"].forEach(i=>$("#"+i).value="")}
  else if(a==="delg"&&me.role==="admin")await del("group",b.dataset.i);
  else if(a==="addt"&&me.role==="admin"){const h0=v("th"),h=/^[+\d][\d\s()-]{5,}$/.test(h0)?"+"+h0.replace(/\D/g,""):h0.replace(/^https?:\/\/(t\.me|telegram\.me)\//i,"").replace(/^@/,"").split(/[/?]/)[0];if(!v("tn")||!h){msg=t("need");return render()}await put("teachers",uid(),{name:v("tn"),tg:h});["tn","th"].forEach(i=>$("#"+i).value="")}
- else if(a==="delt"&&me.role==="admin")await del("teachers",b.dataset.i);else if(a==="delm")await del("chat",b.dataset.i);
- else if(a==="clr"){for(const m of S.chat)await del("chat",m.id)}
+ else if(a==="delt"&&me.role==="admin")await del("teachers",b.dataset.i);else if(a==="delm"){const m=S.chat.find(x=>x.id===b.dataset.i);if(m&&m.imgId)await del("pics",m.imgId);await del("chat",b.dataset.i)}
+ else if(a==="clr"){for(const m of S.chat){if(m.imgId)await del("pics",m.imgId);await del("chat",m.id)}}
  else if(a==="emt")emo=!emo;else if(a==="em"){const c=$("#cm");c.value+=b.dataset.e;c.focus();return}
  else if(a==="sendm"){const x=v("cm");if(!x)return;$("#cm").value="";await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,text:x,ts:Date.now(),time:clock()})}
  else if(a==="dai"){const x=v("dq");if(!x)return;if(!SM){msg=t("aib");return render()}dA="…";render();
