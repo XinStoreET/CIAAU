@@ -30,7 +30,7 @@ const D={
 title:["School Portal","学校门户","የትምህርት ቤት መግቢያ"],tag:["Homework, attendance, class chat and your own AI helper.","作业、考勤、班级群聊和专属AI助手。","የቤት ሥራ፣ መገኘት፣ የክፍል ውይይትና የራስዎ AI ረዳት።"],
 start:["Start","开始","ጀምር"],who:["Who are you?","你是谁？","እርስዎ ማን ነዎት?"],teacher:["Teacher","老师","መምህር"],student:["Student","学生","ተማሪ"],admin:["Admin","管理员","አስተዳዳሪ"],
 back:["Back","返回","ተመለስ"],login:["Enter","进入","ግባ"],code:["Access code","访问码","የመግቢያ ኮድ"],fname:["Full name","姓名","ሙሉ ስም"],sid:["ID number","学号","የመታወቂያ ቁጥር"],
-wrong:["Wrong code.","访问码错误。","የተሳሳተ ኮድ።"],need:["Enter your name and ID.","请输入姓名和学号。","ስምና መታወቂያ ያስገቡ።"],out:["Log out","退出","ውጣ"],
+wrong:["Wrong code.","访问码错误。","የተሳሳተ ኮድ።"],need:["Enter your name, Chinese name and ID.","请输入姓名、中文名和学号。","ስም፣ የቻይንኛ ስምና መታወቂያ ያስገቡ።"],gcode:["Group code","群组码","የቡድን ኮድ"],gwrong:["Wrong group code.","群组码错误。","የተሳሳተ የቡድን ኮድ።"],panel:["Admin panel","管理面板","አስተዳዳሪ ፓነል"],tg:["Contact teacher","联系老师","መምህር ያግኙ"],tgT:["Contact a teacher on Telegram","通过Telegram联系老师","መምህሩን በቴሌግራም ያነጋግሩ"],tname:["Teacher name","老师姓名","የመምህር ስም"],thandle:["Telegram username, link or phone number","Telegram用户名、链接或手机号","የቴሌግራም ስም (@username) ወይም ሊንክ"],topen:["Open Telegram","打开Telegram","ቴሌግራም ክፈት"],tnone:["No teacher contacts yet.","暂无老师联系方式。","እስካሁን የመምህር አድራሻ የለም።"],cn:["Your Chinese name","你的中文名","የቻይንኛ ስምዎ"],out:["Log out","退出","ውጣ"],
 c0:["Elementary Listening & Speaking 1","初级听说（一）","አንደኛ ደረጃ ማዳመጥና መናገር 1"],c1:["Chinese Phonetics","汉语语音","የቻይንኛ ድምፀ-ድምፅ (ፎነቲክስ)"],c2:["Elementary Comprehensive Chinese","初级综合汉语","የቻይንኛ መሠረታዊ አጠቃላይ ትምህርት"],c3:["A Survey of Chinese Society and Life","中国社会与生活概览","የቻይና ማኅበረሰብና ሕይወት ዳሰሳ"],
 hw:["Homework","家庭作业","የቤት ሥራ"],as:["Assignment","作业任务","ተግባር"],ws:["Worksheet","练习表","የልምምድ ወረቀት"],nt:["Notice","通知","ማሳሰቢያ"],all:["All","全部","ሁሉም"],
 work:["Homework & Files","作业与资料","የቤት ሥራና ፋይሎች"],newp:["Post new work","发布新内容","አዲስ ይለጥፉ"],course:["Course","课程","ኮርስ"],type:["Type","类型","ዓይነት"],ttl:["Title","标题","ርዕስ"],det:["Details","详情","ዝርዝር"],due:["Due date","截止日期","የማስረከቢያ ቀን"],
@@ -48,8 +48,9 @@ ov:["Overview","概览","አጠቃላይ እይታ"],nst:["Students in group","�
 done:["Done","完成","ተጠናቅቋል"],srch:["Search…","搜索…","ፈልግ…"],over:["Overdue","已逾期","ጊዜው አልፏል"],soon:["Due soon","即将截止","በቅርቡ ያበቃል"],demo:["Demo mode: data is saved on this device only.","演示模式：数据仅保存在本设备。","የሙከራ ሁነታ፦ መረጃ በዚህ መሣሪያ ብቻ ይቀመጣል።"],
 workT:["Homework & Files","作业与资料","የቤት ሥራና ፋይሎች"],sec:["Section","班级","ክፍል"],s1:["Section 1","1班","ክፍል 1"],s2:["Section 2","2班","ክፍል 2"],sboth:["Both sections","两个班","ሁለቱም ክፍሎች"],home:["Dashboard","我的看板","ዳሽቦርድ"],dict:["Dictionary","词典","መዝገበ ቃላት"],dph:["Search English, 中文, pinyin or አማርኛ…","搜索英文、中文、拼音或阿姆哈拉语…","እንግሊዝኛ፣ ቻይንኛ፣ ፒንዪን ወይም አማርኛ ይፈልጉ…"],dnf:["Not in the word list. Try the AI translation.","词表中没有，请试试AI翻译。","በቃላት ዝርዝሩ የለም። የAI ትርጉምን ይሞክሩ።"],dai:["Ask AI to translate","让AI翻译","AI ያስተርጉም"],
 todo:["To do","待办","የሚሰሩ"],newt:["New since your last visit","自上次访问以来的新内容","ከመጨረሻ ጉብኝትዎ ወዲህ አዲስ"],pins:["Pinned notices","置顶通知","የተሰኩ ማሳሰቢያዎች"],nod:["All caught up! 🎉","全部完成！🎉","ሁሉም ተጠናቅቋል! 🎉"],
-aopen:["Attendance is open today. Enter the code from your teacher.","今天已开放签到，请输入老师给的签到码。","ዛሬ መገኘት ተከፍቷል። መምህሩ የሰጠዎትን ኮድ ያስገቡ።"],anot:["Attendance has not been opened today.","今天还没有开放签到。","ዛሬ መገኘት አልተከፈተም።"],goatt:["Go to attendance","去签到","ወደ መገኘት ሂድ"]};
-const CODES={teacher:"CIAAU123",student:"123456789",admin:"dagitad123"},CATS=["hw","as","ws","nt"],COL=["work","codes","present","group","chat"];
+aopen:["Attendance is open today. Enter the code from your teacher.","今天已开放签到，请输入老师给的签到码。","ዛሬ መገኘት ተከፍቷል። መምህሩ የሰጠዎትን ኮድ ያስገቡ።"],anot:["Attendance has not been opened today.","今天还没有开放签到。","ዛሬ መገኘት አልተከፈተም።"],goatt:["Go to attendance","去签到","ወደ መገኘት ሂድ"],
+stO:["Attendance is OPEN","签到已开放","መገኘት ክፍት ነው"],stC:["Attendance is CLOSED","签到已关闭","መገኘት ዝግ ነው"],closeA:["Close attendance","关闭签到","መገኘትን ዝጋ"],openA:["Reopen attendance","重新开放签到","መገኘትን እንደገና ክፈት"],clsd:["Attendance is closed for today.","今天的签到已关闭。","የዛሬ መገኘት ተዘግቷል።"]};
+const CODES={teacher:"CIAAU123",student:"123456789",admin:"meandmyfriends"},CATS=["hw","as","ws","nt"],COL=["work","codes","present","group","chat","teachers"];
 const EMO=Array.from("😀😂😍😊👍🙏🎉🔥❤️😢😮🤔👏💯📚✏️🌟").filter(c=>c!=="\uFE0F").concat(["🇨🇳"]);
 const W=[["hello","你好","nǐ hǎo","ሰላም"],["thank you","谢谢","xièxie","አመሰግናለሁ"],["goodbye","再见","zàijiàn","ደህና ሁን"],["please","请","qǐng","እባክዎ"],["sorry","对不起","duìbuqǐ","ይቅርታ"],["yes","是","shì","አዎ"],["no","不","bù","አይ"],["I","我","wǒ","እኔ"],["you","你","nǐ","አንተ"],["he / she","他 / 她","tā","እሱ / እሷ"],["we","我们","wǒmen","እኛ"],["how are you?","你好吗？","nǐ hǎo ma","እንዴት ነህ?"],["I am fine","我很好","wǒ hěn hǎo","ደህና ነኝ"],["nice to meet you","很高兴认识你","hěn gāoxìng rènshi nǐ","ስለተዋወቅን ደስ ብሎኛል"],["I don’t understand","我不懂","wǒ bù dǒng","አልገባኝም"],["excuse me (may I ask)","请问","qǐngwèn","ይቅርታ፣ ልጠይቅ"],
 ["teacher","老师","lǎoshī","መምህር"],["student","学生","xuésheng","ተማሪ"],["school","学校","xuéxiào","ትምህርት ቤት"],["class / lesson","课","kè","ክፍል / ትምህርት"],["book","书","shū","መጽሐፍ"],["pen","笔","bǐ","እስክሪብቶ"],["homework","作业","zuòyè","የቤት ሥራ"],["exam","考试","kǎoshì","ፈተና"],["attendance","考勤","kǎoqín","መገኘት"],["dictionary","词典","cídiǎn","መዝገበ ቃላት"],["pinyin","拼音","pīnyīn","ፒንዪን"],["tone","声调","shēngdiào","ቃና"],["Chinese character","汉字","Hànzì","የቻይንኛ ፊደል"],["listening","听力","tīnglì","ማዳመጥ"],["speaking","口语","kǒuyǔ","መናገር"],
@@ -60,7 +61,7 @@ const W=[["hello","你好","nǐ hǎo","ሰላም"],["thank you","谢谢","xièxi
 ["one","一","yī","አንድ"],["two","二","èr","ሁለት"],["three","三","sān","ሦስት"],["four","四","sì","አራት"],["five","五","wǔ","አምስት"],["ten","十","shí","አሥር"],
 ["big","大","dà","ትልቅ"],["small","小","xiǎo","ትንሽ"],["good","好","hǎo","ጥሩ"],["bad","坏","huài","መጥፎ"],["beautiful","漂亮","piàoliang","ቆንጆ"],["hot","热","rè","ሞቃት"],["cold","冷","lěng","ቀዝቃዛ"],["happy","高兴","gāoxìng","ደስተኛ"],["love","爱","ài","ፍቅር"],
 ["to eat","吃","chī","መብላት"],["to drink","喝","hē","መጠጣት"],["to go","去","qù","መሄድ"],["to come","来","lái","መምጣት"],["to speak","说","shuō","መናገር"],["to listen","听","tīng","መስማት"],["to read","读","dú","ማንበብ"],["to write","写","xiě","መጻፍ"],["to learn","学","xué","መማር"],["to look / watch","看","kàn","ማየት"],["to want / think","想","xiǎng","መፈለግ"],["to like","喜欢","xǐhuan","መውደድ"],["to buy","买","mǎi","መግዛት"],["money","钱","qián","ገንዘብ"],["how much is it?","多少钱？","duōshao qián","ስንት ነው?"]];
-const S={work:[],codes:[],present:[],group:[],chat:[]},subs={};
+const S={work:[],codes:[],present:[],group:[],chat:[],teachers:[]},subs={};
 let LI=+(localStorage.getItem("sp_l")||0),db=null,A=null,SM=null,me=null,tab="",msg="",filt="all",fc="all",q="",sel=null,cm=new Date(),gate=null,P={},aiH=[],aiBusy=false,emo=false,seen=0,dA="",fs="all";
 const t=k=>(D[k]||[k])[LI]||D[k][0],$=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -80,7 +81,7 @@ async function put(c,id,d){if(sb){const{error}=await sb.from("kv").upsert({col:c
 async function del(c,id){if(sb){const{error}=await sb.from("kv").delete().eq("col",c).eq("id",id);if(error)msg=error.message;else S[c]=S[c].filter(x=>x.id!==id)}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]()}}
 (()=>{try{if(SB_URL.startsWith("http")&&window.supabase){sb=supabase.createClient(SB_URL,SB_KEY);db=sb}}catch(e){}
  if(AI_URL)SM=async i=>{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({input:i})});return await r.json()};
- COL.forEach(sub);render();if(sb)setInterval(()=>COL.forEach(c=>loaders[c]&&loaders[c]()),15000)})();
+ COL.forEach(sub);{const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}render();if(sb)setInterval(()=>COL.forEach(c=>loaders[c]&&loaders[c]()),15000)})();
 
 function render(){
  const a=$("#app"),keep={},ae=document.activeElement&&document.activeElement.id;
@@ -90,12 +91,12 @@ function render(){
  let h;
  if(!me&&!gate)h=`<div class="card big"><h1>${t("title")}</h1><p class="mu">${t("tag")}</p><button data-a="pick">${t("start")}</button></div>`;
  else if(!me&&gate==="pick")h=`<div class="card big"><h2>${t("who")}</h2><button data-a="role" data-r="teacher">${t("teacher")}</button><button data-a="role" data-r="student">${t("student")}</button><p><button class="g s" data-a="role" data-r="admin">${t("admin")}</button></p><button class="g" data-a="home">${t("back")}</button></div>`;
- else if(!me)h=`<div class="card"><h2>${t(gate)}</h2>${gate==="student"?`<label>${t("fname")}</label><input id="nm"><label>${t("sid")}</label><input id="sid"><label>${t("sec")}</label><select id="se"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select>`:""}<label>${t("code")}</label><input id="cd" type="password"><div class="err">${esc(msg)}</div><div class="row"><button data-a="login">${t("login")}</button><button class="g" data-a="pick">${t("back")}</button></div></div>`;
+ else if(!me)h=`<div class="card"><h2>${t(gate)}</h2>${gate==="student"?`<label>${t("fname")}</label><input id="nm"><label>${t("sid")}</label><input id="sid"><label>${t("cn")}</label><input id="cn" placeholder="例如：李明"><label>${t("sec")}</label><select id="se"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select>`:""}<label>${t("code")}</label><input id="cd" type="password"><div class="err">${esc(msg)}</div><div class="row"><button data-a="login">${t("login")}</button><button class="g" data-a="pick">${t("back")}</button></div></div>`;
  else{
-  const R=me.role,tabs=R==="teacher"?["work","att","dict","ai"]:R==="student"?["home","work","att","grp","dict","ai"]:["ov","work","att","grp","dict","ai"];
+  const R=me.role,tabs=R==="teacher"?["work","att","dict","ai"]:R==="student"?["home","work","att","grp","tg","dict","ai"]:["ov","panel","work","att","grp","tg","dict","ai"];
   if(!tabs.includes(tab))tab=tabs[0];
-  h=`<div class="row"><div><h2>${R==="student"?esc(me.name):t(R)}</h2>${R==="student"?`<span class="mu">ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db?"":`<div class="mu">${t("demo")}</div>`}
-  <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="err">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT})[tab]()}`;msg="";
+  h=`<div class="row"><div><h2>${R==="student"?esc(me.cn||me.name):t(R)}</h2>${R==="student"?`<span class="mu">${esc(me.name)} · ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db?"":`<div class="mu">${t("demo")}</div>`}
+  <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="err">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT,tg:tgT,panel:panelT})[tab]()}`;msg="";
  }
  a.innerHTML=lang+h;
  for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}
@@ -121,26 +122,26 @@ function work(){
  ${St?"":`<div><button class="g s" data-a="pinw" data-i="${w.id}">${t("pin")}</button> <button class="d s" data-a="delw" data-i="${w.id}">${t("del")}</button></div>`}</div>`).join(""):`<span class="mu">${t("none")}</span>`}</div>`;
 }
 function att(){
- if(me.role==="student"){const d=today(),ok=S.present.find(p=>p.id===d+"__"+me.sid),mine=S.present.filter(p=>p.sid===me.sid),pc=S.codes.length?Math.round(100*mine.length/S.codes.length):0;
-  return `<div class="card"><h3>${d}</h3>${ok?`<p class="ok">${t("okatt")}</p>`:`<label>${t("todayc")}</label><input id="ac" style="text-transform:uppercase"><button data-a="mark">${t("submit")}</button>`}</div>
+ if(me.role==="student"){const d=today(),tc=S.codes.find(c=>c.id===d),cl=tc&&tc.open===false,ok=S.present.find(p=>p.id===d+"__"+me.sid),mine=S.present.filter(p=>p.sid===me.sid),pc=S.codes.length?Math.round(100*mine.length/S.codes.length):0;
+  return `<div class="card"><h3>${d}</h3>${ok?`<p class="ok">${t("okatt")}</p>`:cl?`<p class="err">${t("clsd")}</p>`:`<label>${t("todayc")}</label><input id="ac" style="text-transform:uppercase"><button data-a="mark">${t("submit")}</button>`}</div>
   <div class="card"><h3>${t("rate")}: ${pc}%</h3><h3>${t("hist")}</h3>${mine.sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="item">${esc(p.date)}<span class="ok">${t("pres")}</span></div>`).join("")||`<span class="mu">${t("none")}</span>`}</div>`}
  const y=cm.getFullYear(),m=cm.getMonth(),f0=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let cells="";for(let i=0;i<f0;i++)cells+="<span></span>";
  for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d));cells+=`<button class="${k===sel?"on":""} ${S.codes.find(c=>c.id===k)?"has":""}" data-a="day" data-d="${k}">${d}</button>`}
  const code=sel&&S.codes.find(c=>c.id===sel),pr=S.present.filter(p=>p.date===sel),ab=S.group.filter(g=>!pr.some(p=>p.sid===g.id));
  return `<div class="card"><div class="row"><button class="g s" data-a="mo" data-n="-1">‹</button><h3 style="text-align:center">${cm.toLocaleString(["en","zh","am"][LI],{month:"long",year:"numeric"})}</h3><button class="g s" data-a="mo" data-n="1">›</button></div><div class="cal">${cells}</div></div>
- ${sel?`<div class="card"><h3>${sel}</h3>${code?`<div class="code">${esc(code.code)}</div><p class="mu" style="text-align:center">${t("tell")}</p>`:`<button data-a="gen">${t("gen")}</button>`}
- <h3>${t("pres")} (${pr.length})</h3>${pr.map(p=>`<div class="item"><span>${esc(p.name)} <span class="mu">· ${esc(p.sid)}${p.sec?" · "+t("s"+p.sec):""}</span></span><span class="mu">${esc(p.time)}</span></div>`).join("")||`<span class="mu">${t("nob")}</span>`}
- ${code?`<h3>${t("abs")} (${ab.length})</h3>${ab.map(g=>`<div class="item">${esc(g.name)}${g.sec?` <span class="mu">· ${t("s"+g.sec)}</span>`:""}</div>`).join("")||`<span class="mu">${t("nob")}</span>`}`:""}</div>`:`<p class="mu">${t("pick")}</p>`}
+ ${sel?`<div class="card"><h3>${sel}</h3>${code?`<p style="text-align:center" class="${code.open===false?"err":"ok"}"><b>${t(code.open===false?"stC":"stO")}</b></p><div class="code">${esc(code.code)}</div><p class="mu" style="text-align:center">${t("tell")}</p>${me.role==="teacher"?`<button data-a="tg" class="${code.open===false?"":"d"}" style="width:100%">${t(code.open===false?"openA":"closeA")}</button>`:""}`:`<button data-a="gen">${t("gen")}</button>`}
+ <h3>${t("pres")} (${pr.length})</h3>${pr.map(p=>`<div class="item"><span>${esc(p.cn||p.name)} <span class="mu">${p.cn?"· "+esc(p.name)+" ":""}· ${esc(p.sid)}${p.sec?" · "+t("s"+p.sec):""}</span></span><span class="mu">${esc(p.time)}</span></div>`).join("")||`<span class="mu">${t("nob")}</span>`}
+ ${code?`<h3>${t("abs")} (${ab.length})</h3>${ab.map(g=>`<div class="item">${esc(g.cn||g.name)}${g.cn?` <span class="mu">· ${esc(g.name)}</span>`:""}${g.sec?` <span class="mu">· ${t("s"+g.sec)}</span>`:""}</div>`).join("")||`<span class="mu">${t("nob")}</span>`}`:""}</div>`:`<p class="mu">${t("pick")}</p>`}
  <button class="g" data-a="csv">${t("exp")}</button>`;
 }
 function grp(){
  const adm=me.role==="admin",jn=S.group.some(g=>g.id===me.sid),ms=[...S.chat].sort((a,b)=>a.ts-b.ts);
- return `<div class="card"><h3>${t("grp")} · ${S.group.length} ${t("mem")}</h3>${!adm&&!jn?`<button data-a="join">${t("join")}</button>`:`
+ return `<div class="card"><h3>${t("grp")} · ${S.group.length} ${t("mem")}</h3>${!adm&&!jn?`<label>${t("gcode")}</label><input id="gk" type="password"><button data-a="join">${t("join")}</button>`:`
  <div class="chat">${ms.map(m=>`<div class="b ${m.sid===me.sid?"me":""}"><b>${esc(m.name)}</b>${m.text?`<div>${esc(m.text)}</div>`:""}${m.img?`<img class="media" src="${esc(m.img)}" alt="">`:""}<small>${esc(m.time)}${adm?` · <a href="#" data-a="delm" data-i="${m.id}">${t("del")}</a>`:""}</small></div>`).join("")}</div>
  ${emo?`<div class="emo">${EMO.map(e=>`<span data-a="em" data-e="${e}">${e}</span>`).join("")}</div>`:""}
  <div class="row"><button class="g" data-a="emt">😊</button><label style="flex:0;border:1px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer">🖼<input type="file" accept="image/*" data-f="cimg" hidden></label><textarea id="cm" rows="1" placeholder="${t("msg")}" style="margin:0"></textarea><button data-a="sendm">${t("send")}</button></div>`}</div>
- <div class="card"><h3>${t("mem")}</h3>${adm?`<div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>`:""}
- ${[...S.group].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<div class="item"><span>${esc(g.name)} <span class="mu">· ${esc(g.id)}${g.sec?" · "+t("s"+g.sec):""}</span></span>${adm?`<button class="d s" data-a="delg" data-i="${esc(g.id)}">${t("rem")}</button>`:""}</div>`).join("")}</div>
+ <div class="card"><h3>${t("mem")}</h3>${adm?`<div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gc" placeholder="${t("cn")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>`:""}
+ ${[...S.group].sort((a,b)=>a.name.localeCompare(b.name)).map(g=>`<div class="item"><span>${esc(g.cn||g.name)} <span class="mu">${g.cn?"· "+esc(g.name)+" ":""}· ${esc(g.id)}${g.sec?" · "+t("s"+g.sec):""}</span></span>${adm?`<button class="d s" data-a="delg" data-i="${esc(g.id)}">${t("rem")}</button>`:""}</div>`).join("")}</div>
  ${adm?`<button class="d" data-a="clr">${t("clr")}</button>`:""}`;
 }
 function ai(){return `<div class="card"><p class="mu">${t("aiinfo")}</p><div class="chat aiL">${aiH.map(m=>`<div class="b ${m.role==="user"?"me":""}">${esc(m.content).replace(/\n/g,"<br>")}</div>`).join("")}${aiBusy?`<div class="b">…</div>`:""}</div>
@@ -158,9 +159,14 @@ function homeT(){
  row=w=>`<div class="item"><div><span class="tag">${t(w.cat)}</span><span class="tag">${t("c"+w.course)}</span><b>${esc(w.title)}</b><div class="mu">${w.du?(w.du<now?`<span class="due">${t("over")}</span> `:"")+t("due")+": "+esc(w.du):""}</div></div><label class="mu"><input type="checkbox" style="width:auto;margin:0 6px 0 0" data-a="dn" data-i="${w.id}" ${d.includes(w.id)?"checked":""}>${t("done")}</label></div>`,
  todo=[...pend].sort((a,b)=>(a.du||"9").localeCompare(b.du||"9"));
  return `<div class="card stat"><div><b>${pend.length}</b>${t("todo")}</div><div><b class="due">${over.length}</b>${t("over")}</div><div><b>${ds.length}</b>${t("soon")}</div><div><b>${nw.length}</b>${t("newt")}</div><div><b>${pc}%</b>${t("rate")}</div></div>
- <div class="card"><h3>${t("att")}</h3>${mk?`<p class="ok">${t("okatt")}</p>`:code?`<p>${t("aopen")}</p><button data-a="tab" data-t="att">${t("goatt")}</button>`:`<p class="mu">${t("anot")}</p>`}</div>
+ <div class="card"><h3>${t("att")}</h3>${mk?`<p class="ok">${t("okatt")}</p>`:code&&code.open!==false?`<p>${t("aopen")}</p><button data-a="tab" data-t="att">${t("goatt")}</button>`:`<p class="mu">${t("anot")}</p>`}</div>
  ${pins.length?`<div class="card"><h3>${t("pins")}</h3>${pins.map(row).join("")}</div>`:""}${nw.length?`<div class="card"><h3>${t("newt")}</h3>${nw.map(row).join("")}</div>`:""}
  <div class="card"><h3>${t("todo")}</h3>${todo.length?todo.map(row).join(""):`<p>${t("nod")}</p>`}</div>`}
+function tgT(){const adm=me.role==="admin",tl=[...S.teachers].sort((a,b)=>a.name.localeCompare(b.name));
+ return `<div class="card"><h3>✈️ ${t("tgT")}</h3>${adm?`<div class="row"><input id="tn" placeholder="${t("tname")}"><input id="th" placeholder="${t("thandle")}"><button data-a="addt">${t("add")}</button></div>`:""}${tl.length?tl.map(x=>`<div class="item"><span><b>${esc(x.name)}</b></span><span><a href="https://t.me/${x.tg[0]==="+"?"+"+encodeURIComponent(x.tg.slice(1)):encodeURIComponent(x.tg)}" target="_blank" rel="noopener"><button class="s">${t("topen")}</button></a>${adm?` <button class="d s" data-a="delt" data-i="${esc(x.id)}">${t("rem")}</button>`:""}</span></div>`).join(""):`<span class="mu">${t("tnone")}</span>`}</div>`}
+function panelT(){
+ return `<div class="card"><h3>${t("panel")} · ${t("mem")} (${S.group.length})</h3><div class="row"><input id="gn" placeholder="${t("fname")}"><input id="gc" placeholder="${t("cn")}"><input id="gi" placeholder="${t("sid")}"><select id="gs"><option value="1">${t("s1")}</option><option value="2">${t("s2")}</option></select><button data-a="addg">${t("add")}</button></div>
+ ${[...S.group].sort((a,b)=>(a.cn||a.name).localeCompare(b.cn||b.name)).map(g=>`<div class="item"><span>${esc(g.cn||g.name)} <span class="mu">${g.cn?"· "+esc(g.name)+" ":""}· ${esc(g.id)}${g.sec?" · "+t("s"+g.sec):""}</span></span><button class="d s" data-a="delg" data-i="${esc(g.id)}">${t("rem")}</button></div>`).join("")||`<span class="mu">${t("nob")}</span>`}</div>`+tgT()}
 async function up(f){if(!sb){msg=t("upx");return null}const p=Date.now()+"-"+uid()+"-"+f.name.replace(/[^\w.\-]/g,"_");const{error}=await sb.storage.from("uploads").upload(p,f);if(error){msg=error.message;return null}return sb.storage.from("uploads").getPublicUrl(p).data.publicUrl}
 const sys=()=>"You are a friendly study helper for students of a Chinese-language school in Ethiopia. Courses: Elementary Listening & Speaking 1, Chinese Phonetics, Elementary Comprehensive Chinese, A Survey of Chinese Society and Life. Explain simply, give pinyin with Chinese characters, and reply in "+["English","Chinese","Amharic"][LI]+" unless asked otherwise. Keep answers short.";
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&(e.target.id==="cm"||e.target.id==="aiq")){e.preventDefault();document.querySelector(`[data-a=${e.target.id==="cm"?"sendm":"ask"}]`).click()}});
@@ -171,29 +177,32 @@ document.addEventListener("change",async e=>{const x=e.target,f=x.dataset.f;
  if(x.dataset.a==="fs"){fs=x.value;return render()}
  if(x.dataset.a==="dn"){const d=done(),i=x.dataset.i;lsPut("sp_done_"+me.sid,d.includes(i)?d.filter(z=>z!==i):[...d,i]);return render()}
  if(!f||!x.files[0])return;const u=await up(x.files[0]);
- if(f==="cimg"&&u)await put("chat",uid(),{name:me.name,sid:me.sid,img:u,text:"",ts:Date.now(),time:clock()});else if(u)P[f]=u;render()});
+ if(f==="cimg"&&u)await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,img:u,text:"",ts:Date.now(),time:clock()});else if(u)P[f]=u;render()});
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT"||b.tagName==="INPUT")return;e.preventDefault();const a=b.dataset.a,v=id=>($("#"+id)||{}).value?.trim()||"";
  if(a==="lang"){LI=+b.dataset.i;try{localStorage.setItem("sp_l",LI)}catch(_){}}
  else if(a==="pick"){gate="pick";msg=""}else if(a==="home")gate=null;else if(a==="role"){gate=b.dataset.r;msg=""}
  else if(a==="login"){if(v("cd")!==CODES[gate]){msg=t("wrong");return render()}
-  if(gate==="student"){if(!v("nm")||!v("sid")){msg=t("need");return render()}me={role:"student",name:v("nm"),sid:v("sid"),sec:v("se")||"1"};seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}
-  else me={role:gate,name:gate==="admin"?"Admin":"Teacher",sid:gate};gate=null;tab="";msg="";aiH=[];dA=""}
- else if(a==="out"){me=null;gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
+  if(gate==="student"){if(!v("nm")||!v("sid")||!v("cn")){msg=t("need");return render()}me={role:"student",name:v("nm"),cn:v("cn"),sid:v("sid"),sec:v("se")||"1"};seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}
+  else me={role:gate,name:gate==="admin"?"Admin":"Teacher",sid:gate};lsPut("sp_me",me);gate=null;tab="";msg="";aiH=[];dA=""}
+ else if(a==="out"){try{localStorage.removeItem("sp_me")}catch(_){}me=null;gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
  else if(a==="post"){if(!v("ti")){msg=t("req");return render()}await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img||"",vid:P.vid||"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""})}
  else if(a==="delw")await del("work",b.dataset.i);
  else if(a==="pinw"){const w=S.work.find(x=>x.id===b.dataset.i),{id,...r}=w;await put("work",id,{...r,pin:!w.pin})}
  else if(a==="mo")cm=new Date(cm.getFullYear(),cm.getMonth()+ +b.dataset.n,1);else if(a==="day")sel=b.dataset.d;
- else if(a==="gen")await put("codes",sel,{code:genCode()});
- else if(a==="mark"){const c=S.codes.find(x=>x.id===today());if(!c||c.code!==v("ac").toUpperCase()){msg=t("badc");return render()}await put("present",today()+"__"+me.sid,{date:today(),name:me.name,sid:me.sid,sec:me.sec,time:clock()})}
- else if(a==="csv"){const r=["date,id,name,section,time",...[...S.present].sort((x,y)=>x.date.localeCompare(y.date)).map(p=>[p.date,p.sid,'"'+p.name.replace(/"/g,'""')+'"',p.sec||"",p.time].join(","))].join("\n");
-  try{const u=URL.createObjectURL(new Blob([r],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="attendance.csv";l.click()}catch(_){msg=t("upx")}}
- else if(a==="join")await put("group",me.sid,{name:me.name,sec:me.sec});
- else if(a==="addg"){if(!v("gn")||!v("gi")){msg=t("need");return render()}await put("group",v("gi"),{name:v("gn"),sec:v("gs")});["gn","gi"].forEach(i=>$("#"+i).value="")}
- else if(a==="delg")await del("group",b.dataset.i);else if(a==="delm")await del("chat",b.dataset.i);
+ else if(a==="gen")await put("codes",sel,{code:genCode(),open:true});
+ else if(a==="tg"){const c=S.codes.find(x=>x.id===sel);if(c&&me.role==="teacher"){const{id,...r}=c;await put("codes",id,{...r,open:c.open===false})}}
+ else if(a==="mark"){const c=S.codes.find(x=>x.id===today());if(c&&c.open===false){msg=t("clsd");return render()}if(!c||c.code!==v("ac").toUpperCase()){msg=t("badc");return render()}await put("present",today()+"__"+me.sid,{date:today(),name:me.name,cn:me.cn||"",sid:me.sid,sec:me.sec,time:clock()})}
+ else if(a==="csv"){const r=["date,id,chinese name,name,section,time",...[...S.present].sort((x,y)=>x.date.localeCompare(y.date)).map(p=>[p.date,p.sid,'"'+(p.cn||"").replace(/"/g,'""')+'"','"'+p.name.replace(/"/g,'""')+'"',p.sec||"",p.time].join(","))].join("\n");
+  try{const u=URL.createObjectURL(new Blob(["\ufeff"+r],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="attendance.csv";l.click()}catch(_){msg=t("upx")}}
+ else if(a==="join"){if(v("gk")!=="group123"){msg=t("gwrong");return render()}await put("group",me.sid,{name:me.name,cn:me.cn||"",sec:me.sec})}
+ else if(a==="addg"){if(!v("gn")||!v("gi")){msg=t("need");return render()}await put("group",v("gi"),{name:v("gn"),cn:v("gc"),sec:v("gs")});["gn","gi","gc"].forEach(i=>$("#"+i).value="")}
+ else if(a==="delg"&&me.role==="admin")await del("group",b.dataset.i);
+ else if(a==="addt"&&me.role==="admin"){const h0=v("th"),h=/^[+\d][\d\s()-]{5,}$/.test(h0)?"+"+h0.replace(/\D/g,""):h0.replace(/^https?:\/\/(t\.me|telegram\.me)\//i,"").replace(/^@/,"").split(/[/?]/)[0];if(!v("tn")||!h){msg=t("need");return render()}await put("teachers",uid(),{name:v("tn"),tg:h});["tn","th"].forEach(i=>$("#"+i).value="")}
+ else if(a==="delt"&&me.role==="admin")await del("teachers",b.dataset.i);else if(a==="delm")await del("chat",b.dataset.i);
  else if(a==="clr"){for(const m of S.chat)await del("chat",m.id)}
  else if(a==="emt")emo=!emo;else if(a==="em"){const c=$("#cm");c.value+=b.dataset.e;c.focus();return}
- else if(a==="sendm"){const x=v("cm");if(!x)return;$("#cm").value="";await put("chat",uid(),{name:me.name,sid:me.sid,text:x,ts:Date.now(),time:clock()})}
+ else if(a==="sendm"){const x=v("cm");if(!x)return;$("#cm").value="";await put("chat",uid(),{name:me.cn||me.name,sid:me.sid,text:x,ts:Date.now(),time:clock()})}
  else if(a==="dai"){const x=v("dq");if(!x)return;if(!SM){msg=t("aib");return render()}dA="…";render();
   try{dA=(await SM('Translate the word or phrase "'+x+'" between English, Chinese (with pinyin) and Amharic, each on its own line, then one short Chinese example sentence with pinyin and English meaning. Plain text only.')).text}catch(_){dA="";msg=t("aib")}}
  else if(a==="aic")aiH=[];
