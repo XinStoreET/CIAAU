@@ -31,7 +31,8 @@ img.media{cursor:zoom-in}
 .lbs{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
 .lbs img{width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-select:none}
 .lbn{text-align:center;min-height:1.6em;padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px));font-size:.9rem}
-</style></head><body><div class="w" id="app"></div>
+</style><script>window.addEventListener("error",function(e){var d=document.getElementById("errbox");if(!d){d=document.createElement("div");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:999;background:#fee2e2;color:#991b1b;padding:10px;font:13px/1.4 system-ui;white-space:pre-wrap";document.body?document.body.appendChild(d):document.documentElement.appendChild(d)}d.textContent="⚠️ "+(e.message||"Script failed to load")+(e.filename?" ("+String(e.filename).split("/").pop()+")":"")},true);</script>
+</head><body><div class="w" id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -100,8 +101,11 @@ function sub(c){
   else if(c==="present")q=(me&&me.role==="student")?q.where("sid","==",me.sid):q.where("date",">=",CUT());
   unsubs.push(q.onSnapshot(sn=>{let r=sn.docs.map(d=>{const x=d.data();return{...x,id:x.__id||d.id}});if(c==="present")r=r.filter(p=>p.date>=CUT());S[c]=r;render()},er=>{window.fbErr=(er.code==="permission-denied"?"Firestore blocked access: open Firestore > Rules and allow read/write. ":"")+er.message;render()}));return}
  subs[c]=()=>{S[c]=Object.entries(lsGet("sp_"+c,{})).map(([id,v])=>({id,...v}));render()};subs[c]()}
-async function put(c,id,d){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id})}catch(e){window.fbErr="Could not save: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
-async function del(c,id){if(fdb){try{await fdb.collection("sp_"+c).doc(dk(id)).delete()}catch(e){window.fbErr="Could not delete: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
+function track(pr,what){let ok=false;const clr=()=>{if(window.fbErr&&/^Still sending/.test(window.fbErr)){window.fbErr="";render()}};
+ pr.then(()=>{ok=true;clr()}).catch(e=>{ok=true;window.fbErr="Could not "+what+": "+e.message;render()});
+ setTimeout(()=>{if(!ok&&!window.fbErr){window.fbErr="Still sending… no answer from Firebase yet. Check the internet, and that the Firestore database is created.";render()}},8000)}
+async function put(c,id,d){if(fdb){try{track(fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id}),"save")}catch(e){window.fbErr="Could not save: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
+async function del(c,id){if(fdb){try{track(fdb.collection("sp_"+c).doc(dk(id)).delete(),"delete")}catch(e){window.fbErr="Could not delete: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
 (()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}else window.fbErr="Firebase did not load: check internet, or the page is hosted where it is blocked"}catch(e){window.fbErr="Firebase error: "+e.message}
  if(GEMINI_KEY&&!GEMINI_KEY.startsWith("PASTE"))SM=async i=>{const m=typeof i==="string"?[{role:"user",content:i}]:i,contents=m.map(z=>({role:z.role==="assistant"?"model":"user",parts:[{text:z.content}]}));let err;
   for(const md of GEMINI_MODELS)for(const sr of[true,false]){try{return{text:await gem(md,contents,sr)}}catch(e){err=e}}
