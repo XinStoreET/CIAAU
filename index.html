@@ -125,7 +125,7 @@ function render(){
   const R=me.role,tabs=R==="teacher"?["work","att","dict","ai"]:R==="student"?["home","work","att","grp","tg","dict","ai"]:["ov","panel","work","att","grp","tg","dict","ai"];
   if(!tabs.includes(tab))tab=tabs[0];
   h=`<div class="row"><div><h2>${R==="student"?esc(me.cn||me.name):t(R)}</h2>${R==="student"?`<span class="mu">${esc(me.name)} · ID ${esc(me.sid)} · ${t("s"+me.sec)}</span>`:""}</div><button class="g s" data-a="out">${t("out")}</button></div>${db&&!window.fbErr?`<div class="mu">🟢 Online</div>`:`<div class="err">${window.fbErr?"🔴 "+esc(window.fbErr):esc(t("demo"))}</div>`}
-  <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="err">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT,tg:tgT,panel:panelT})[tab]()}`;msg="";
+  <div class="tabs">${tabs.map(x=>`<button class="${x===tab?"on":""}" data-a="tab" data-t="${x}">${t(x==="work"&&R==="student"?"hw":x==="work"?"workT":x)}</button>`).join("")}</div><div class="${msg.startsWith("✔")?"ok":"err"}">${esc(msg)}</div>${({work,att,grp,ai,ov,dict:dictT,home:homeT,tg:tgT,panel:panelT})[tab]()}`;msg="";
  }
  a.innerHTML=lang+h+((!me&&(gate===null||gate==="pick"))?`<button class="gear" data-a="role" data-r="admin" aria-label="⚙️">⚙️</button>`:"");
  for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}
@@ -247,7 +247,7 @@ document.addEventListener("click",async e=>{
   if(gate==="student"){if(!v("nm")||!v("sid")||!v("cn")){msg=t("need");return render()}me={role:"student",name:v("nm"),cn:v("cn"),sid:v("sid"),sec:v("se")||"1"};seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}
   else me={role:gate,name:gate==="admin"?"⚙️":"Teacher",sid:gate};lsPut("sp_me",me);startSubs();gate=null;tab="";msg="";aiH=[];dA=""}
  else if(a==="out"){try{localStorage.removeItem("sp_me")}catch(_){}me=null;stopSubs();gate=null;sel=null;aiH=[];dA=""}else if(a==="tab")tab=b.dataset.t;else if(a==="filt")filt=b.dataset.c;
- else if(a==="post"){if(!v("ti")){msg=t("req");return render()}if(P.img)await put("pics",P.img.id,{d:P.img.f});await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img?P.img.t:"",imgId:P.img?P.img.id:"",vid:"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""})}
+ else if(a==="post"){if(!v("ti")){msg=t("req");return render()}const sv=v("sc"),both=v("co")==="3"||sv==="0",where=both?t("sboth"):t("s"+sv);if(P.img)await put("pics",P.img.id,{d:P.img.f});await put("work",uid(),{course:v("co"),sec:v("co")==="3"?"0":v("sc"),cat:v("ca"),title:v("ti"),de:v("de"),du:v("du"),ln:v("ln"),img:P.img?P.img.t:"",imgId:P.img?P.img.id:"",vid:"",at:Date.now()});P={};["ti","de","du","ln"].forEach(i=>{const x=$("#"+i);if(x)x.value=""});["fss","fcs"].forEach(i=>{const x=$("#"+i);if(x)x.value="all"});fs="all";fc="all";filt="all";msg="✔ "+t("post")+" → "+where}
  else if(a==="delw"){const w=S.work.find(x=>x.id===b.dataset.i);if(w&&w.imgId)await del("pics",w.imgId);await del("work",b.dataset.i)}
  else if(a==="pinw"){const w=S.work.find(x=>x.id===b.dataset.i),{id,...r}=w;await put("work",id,{...r,pin:!w.pin})}
  else if(a==="rmimg")P.img=null;else if(a==="rmcimg")P.cimg=null;else if(a==="mo")cm=new Date(cm.getFullYear(),cm.getMonth()+ +b.dataset.n,1);else if(a==="day")sel=b.dataset.d;
