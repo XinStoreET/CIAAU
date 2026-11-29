@@ -106,11 +106,11 @@ function track(pr,what){let ok=false;const clr=()=>{if(window.fbErr&&/^Still sen
  setTimeout(()=>{if(!ok&&!window.fbErr){window.fbErr="Still sending… no answer from Firebase yet. Check the internet, and that the Firestore database is created.";render()}},8000)}
 async function put(c,id,d){if(fdb){try{track(fdb.collection("sp_"+c).doc(dk(id)).set({...d,__id:id}),"save")}catch(e){window.fbErr="Could not save: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});o[id]=d;lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
 async function del(c,id){if(fdb){try{track(fdb.collection("sp_"+c).doc(dk(id)).delete(),"delete")}catch(e){window.fbErr="Could not delete: "+e.message;render()}}else{const o=lsGet("sp_"+c,{});delete o[id];lsPut("sp_"+c,o);subs[c]&&subs[c]()}}
-(()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}else window.fbErr="Firebase did not load: check internet, or the page is hosted where it is blocked"}catch(e){window.fbErr="Firebase error: "+e.message}
+setTimeout(()=>{try{if(window.firebase){firebase.initializeApp(FB);fdb=firebase.firestore();db=fdb}else window.fbErr="Firebase did not load: check internet, or the page is hosted where it is blocked"}catch(e){window.fbErr="Firebase error: "+e.message}
  if(GEMINI_KEY&&!GEMINI_KEY.startsWith("PASTE"))SM=async i=>{const m=typeof i==="string"?[{role:"user",content:i}]:i,contents=m.map(z=>({role:z.role==="assistant"?"model":"user",parts:[{text:z.content}]}));let err;
   for(const md of GEMINI_MODELS)for(const sr of[true,false]){try{return{text:await gem(md,contents,sr)}}catch(e){err=e}}
   window.aiErr=String(err&&err.message||err).slice(0,140);throw err};
- {const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}if(me)startSubs();render()})();
+ {const sv=lsGet("sp_me",null);if(sv&&sv.role){me=sv;if(me.role==="student"){seen=+lsGet("sp_seen_"+me.sid,0);lsPut("sp_seen_"+me.sid,Date.now())}}}if(me)startSubs();render()},0);
 
 function render(){
  const a=$("#app"),keep={},ae=document.activeElement&&document.activeElement.id;
